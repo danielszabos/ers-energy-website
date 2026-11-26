@@ -9,10 +9,11 @@ export const metadata: Metadata = {
 };
 
 // Change this date whenever the policy changes.
-const UPDATED = "22 November 2026";
+const UPDATED = "26 November 2026";
 
 // Written from how the site works (the survey form's fields, sent by email
-// through Resend; no cookies or analytics; Vercel hosting; Microsoft 365 email)
+// through Resend, checked with Cloudflare Turnstile, DNS and postcodes.io; no
+// analytics or tracking cookies; Vercel hosting; Microsoft 365 email)
 // and what ERS told us. The retention periods, "no marketing" and the sharing
 // for projects (network operator, MCS) are commitments: ERS must keep to them,
 // and this page must change if they do something different. If the site moves
@@ -84,6 +85,12 @@ const sections: LegalSection[] = [
           address, the type of browser you use and the pages you request. This is used only to
           keep the site running and secure.
         </p>
+        <p>
+          <strong>When you use the survey form.</strong> To keep out automated spam, the form
+          uses Cloudflare Turnstile, which checks it&apos;s being filled in by a person rather than
+          a program. To do that, it looks at technical information about your visit, such as your
+          IP address and details of your browser and its connection.
+        </p>
       </>
     ),
   },
@@ -122,7 +129,8 @@ const sections: LegalSection[] = [
               basis: "Legal obligation: the records the law requires a business to keep.",
             },
             {
-              purpose: "Running our website and keeping it secure",
+              purpose:
+                "Running our website and keeping it secure, including keeping automated spam off our survey form",
               basis: "Legitimate interests: keeping the site working and protecting it from misuse.",
             },
             {
@@ -133,7 +141,8 @@ const sections: LegalSection[] = [
         />
         <p>
           We don&apos;t use your information for marketing, we never sell it, and we don&apos;t
-          make decisions about you by automated means.
+          make decisions about you by automated means, apart from the automatic spam check on
+          our survey form. If that ever stops you sending the form, please call us.
         </p>
       </>
     ),
@@ -144,8 +153,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          We don&apos;t pass your information to anyone to use for their own purposes. We only
-          share it in these cases:
+          We don&apos;t pass your information to anyone to use for their own purposes, apart
+          from Cloudflare improving its spam check (below). We only share it in these cases:
         </p>
         <ul>
           <li>
@@ -157,6 +166,13 @@ const sections: LegalSection[] = [
             service, and looks up the postcode you give in the official list of UK postcodes
             published by the Office for National Statistics, using the free postcodes.io service.
             Only those are sent: not the rest of your address or any of your other details.
+            Cloudflare also runs the form&apos;s spam check (Turnstile). Cloudflare says it uses
+            the technical information Turnstile looks at only to detect and block automated
+            programs and to improve Turnstile, and not to identify, profile or target anyone: see{" "}
+            <a href="https://www.cloudflare.com/turnstile-privacy-policy/">
+              Cloudflare&apos;s Turnstile privacy notice
+            </a>
+            .
           </li>
           <li>
             <strong>Organisations your project needs</strong>, if you go ahead with work. For
@@ -245,10 +261,13 @@ const sections: LegalSection[] = [
     title: "Cookies",
     body: (
       <p>
-        Our website doesn&apos;t use cookies or any similar technology. There are no analytics,
-        advertising or social media trackers, and our fonts are hosted on our own site, so
-        visiting it doesn&apos;t share anything about you with other companies, apart from the
-        hosting logs described above.
+        Our website doesn&apos;t use cookies to track you. There are no analytics, advertising
+        or social media trackers, and our fonts are hosted on our own site. The only thing of
+        this kind is the spam check on the survey form on our contact page (Cloudflare
+        Turnstile, described above), which runs in your browser to tell people from automated
+        programs. It&apos;s strictly necessary to keep the form secure, so it doesn&apos;t need
+        your consent. Apart from that and the hosting logs described above, visiting our
+        website doesn&apos;t share anything about you with other companies.
       </p>
     ),
   },

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { useTurnstile } from "@/components/contact/turnstile";
 import { buttonClasses } from "@/components/ui/ButtonLink";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
@@ -27,17 +28,24 @@ type Control = HTMLInputElement | HTMLSelectElement;
 /**
  * Sends the answers to /api/survey (lib/surveyRequest), which emails them to
  * ERS and a confirmation to the customer. Throws if there's no usable answer.
- * `postcodeConfirmed` once the visitor has said an unlisted postcode is right.
+ * `postcodeConfirmed` once the visitor has said an unlisted postcode is right;
+ * `turnstilePass` is Cloudflare Turnstile's one-time pass (./turnstile).
  */
 async function sendSurvey(
   values: SurveyValues,
   trap: string,
   postcodeConfirmed: boolean,
+  turnstilePass: string,
 ): Promise<SurveyResult> {
   const response = await fetch("/api/survey", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...values, [SURVEY_TRAP_FIELD]: trap, postcodeConfirmed }),
+    body: JSON.stringify({
+      ...values,
+      [SURVEY_TRAP_FIELD]: trap,
+      postcodeConfirmed,
+      turnstilePass,
+    }),
   });
   return (await response.json()) as SurveyResult;
 }
@@ -81,12 +89,21 @@ export function SurveyQuestionnaire() {
   const [values, setValues] = useState(emptySurvey);
   const [errors, setErrors] = useState<SurveyErrors>({});
   const [sent, setSent] = useState(false);
-  const [sendFailed, setSendFailed] = useState(false);
+  // Why sending didn't work, if it didn't: it couldn't be sent, or Cloudflare
+  // Turnstile didn't vouch for the visitor.
+  const [sendFailed, setSendFailed] = useState<false | "send" | "robot">(false);
   // The postcode isn't on the official list but its district is real: offer
   // to send it anyway, as a new building's postcode may not be listed yet.
   const [offerPostcode, setOfferPostcode] = useState(false);
   const postcodeConfirmed = useRef(false);
   const [pending, startTransition] = useTransition();
+  // Cloudflare Turnstile, until the request has gone. Not set up (no site key)
+  // means no check, as in local development without the test keys.
+  const {
+    containerRef: turnstileRef,
+    getPass: getTurnstilePass,
+    reset: resetTurnstile,
+  } = useTurnstile(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY, !sent);
 
   const formRef = useRef<HTMLFormElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -173,20 +190,32 @@ export function SurveyQuestionnaire() {
     setSendFailed(false);
     startTransition(async () => {
       try {
+        const turnstilePass = await getTurnstilePass();
+        if (turnstilePass === undefined) {
+          setSendFailed("robot");
+          return;
+        }
         const result = await sendSurvey(
           values,
           trapRef.current?.value ?? "",
           postcodeConfirmed.current,
+          turnstilePass,
         );
         if (result.ok) {
           setSent(true);
+          return;
+        }
+        // The pass has been used: get a new one for the next try.
+        resetTurnstile();
+        if (result.robot) {
+          setSendFailed("robot");
           return;
         }
         // The server disagreed with an answer: go back to the first one it flagged.
         const serverErrors = result.errors ?? {};
         const field = allSurveyFields.find((f) => serverErrors[f]);
         if (!field) {
-          setSendFailed(true);
+          setSendFailed("send");
           return;
         }
         setErrors(serverErrors);
@@ -196,7 +225,8 @@ export function SurveyQuestionnaire() {
           field,
         );
       } catch {
-        setSendFailed(true);
+        resetTurnstile();
+        setSendFailed("send");
       }
     });
   }
@@ -313,12 +343,19 @@ export function SurveyQuestionnaire() {
           />
         </div>
 
+        {/* Cloudflare Turnstile (./turnstile): empty unless Cloudflare wants the
+            visitor to tick a box. */}
+        <div ref={turnstileRef} className="mt-8 empty:hidden" />
+
         {sendFailed && (
           <p
             role="alert"
             className="mt-8 border-l-4 border-error bg-error/[0.06] px-4 py-3 text-[0.9375rem] leading-relaxed text-deep-base"
           >
-            Sorry, we couldn&apos;t send your details. Please try again, or call us on{" "}
+            {sendFailed === "robot"
+              ? "Sorry, we couldn't confirm you're not a robot. "
+              : "Sorry, we couldn't send your details. "}
+            Please try again, or call us on{" "}
             <a
               href={company.phone.href}
               className="font-semibold whitespace-nowrap text-deep-green underline-offset-4 hover:underline"

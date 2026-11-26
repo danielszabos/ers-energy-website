@@ -14,6 +14,7 @@ import {
 import { emailDomainProblem } from "@/lib/emailDomain";
 import { lookUpPostcode } from "@/lib/postcodeLookup";
 import { sendSurveyEmails, surveyEmailSettings } from "@/lib/surveyEmail";
+import { passesTurnstile } from "@/lib/turnstile";
 
 // Far more than eight short answers need: anything bigger isn't the form.
 const MAX_BODY = 10_000;
@@ -44,6 +45,16 @@ export async function handleSurveyPost(
   // Spam: look like it worked, send nothing.
   const trap = data[SURVEY_TRAP_FIELD];
   if (typeof trap === "string" && trap.trim() !== "") return reply({ ok: true }, 200);
+
+  // Cloudflare Turnstile must vouch for the visitor before anything else,
+  // including the lookups below, happens.
+  const ip =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-real-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (!(await passesTurnstile(data.turnstilePass, env.TURNSTILE_SECRET_KEY, ip))) {
+    return reply({ ok: false, robot: true }, 403);
+  }
 
   // Anyone can call this directly, not only the form, so every answer is
   // checked again here with the same rules the form uses.

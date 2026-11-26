@@ -2,8 +2,9 @@
 
 Next.js 16 (App Router), TypeScript and Tailwind CSS 4. Every page is prerendered
 as static HTML (`ensureStatic = "navigation"` in `app/layout.tsx` fails the build if
-that ever changes). No analytics or third-party scripts; fonts are self-hosted by
-`next/font`.
+that ever changes). No analytics; the only third-party script is Cloudflare
+Turnstile, the survey form's spam check, on the contact page. Fonts are
+self-hosted by `next/font`.
 
 ```bash
 npm install
@@ -115,7 +116,11 @@ default Tailwind colours are switched off, so only brand tokens are available
   then with `node scripts/update-email-endings.mjs`. Postcodes must start with a
   real UK postcode area (`lib/postcode.ts`), and are looked up on postcodes.io
   when the form is sent (`lib/postcodeLookup.ts`), which also gives the town shown
-  to ERS in the enquiry.
+  to ERS in the enquiry. Cloudflare Turnstile keeps bots off the form
+  (`components/contact/turnstile.ts` in the browser, `lib/turnstile.ts` on the
+  server). It needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (see
+  `.env.example`); without them there's no check. Locally, use Cloudflare's test
+  keys, which `.env.example` lists.
 - `components/layout/` shared `Nav`, `Footer` and inner-page header.
 - `components/home/` homepage sections. The roof-to-solar scene is in
   `components/home/roof-to-solar/`: the SVG is generated on the server and GSAP

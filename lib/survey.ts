@@ -10,10 +10,11 @@ import { services } from "@/lib/site";
  * What /api/survey answers: sent, or the answers it found a problem with.
  * `confirmPostcode` when the postcode isn't on the official list but could be
  * a new building's: sending again with `postcodeConfirmed` goes ahead.
+ * `robot` when Cloudflare Turnstile didn't vouch for the visitor (lib/turnstile).
  */
 export type SurveyResult =
   | { ok: true }
-  | { ok: false; errors?: SurveyErrors; confirmPostcode?: boolean };
+  | { ok: false; errors?: SurveyErrors; confirmPostcode?: boolean; robot?: boolean };
 
 /**
  * A hidden box in the form that people never see, so never fill in. Automated

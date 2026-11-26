@@ -1,11 +1,13 @@
 // The survey form's live lookups, so they need the internet: `npm run
 // test:online`. Whether email domains exist and take email (lib/emailDomain),
-// and whether postcodes exist and where they are (lib/postcodeLookup). The
-// rest of the form's checks are in contact-form.test.ts.
+// whether postcodes exist and where they are (lib/postcodeLookup), and
+// Cloudflare's Turnstile check (lib/turnstile), with its test keys. The rest of
+// the form's checks are in contact-form.test.ts and turnstile.test.ts.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { emailDomainProblem } from "@/lib/emailDomain";
 import { lookUpPostcode } from "@/lib/postcodeLookup";
+import { passesTurnstile } from "@/lib/turnstile";
 
 // Real UK email providers and organisations: every one must be found.
 const realDomains = [
@@ -60,6 +62,20 @@ describe("real postcodes are found, with where they are", () => {
       assert.deepEqual(await lookUpPostcode(postcode), { found: true, place });
     });
   }
+});
+
+// Cloudflare's test secret keys, and the pass its test site keys give.
+const TEST_PASS = "XXXX.DUMMY.TOKEN.XXXX";
+describe("Cloudflare Turnstile, with its test keys", () => {
+  test("a secret key that always passes lets the request through", async () => {
+    assert.equal(await passesTurnstile(TEST_PASS, "1x0000000000000000000000000000000AA"), true);
+  });
+  test("a secret key that always fails turns it away", async () => {
+    assert.equal(await passesTurnstile(TEST_PASS, "2x0000000000000000000000000000000AA"), false);
+  });
+  test("a pass that's already been used is turned away", async () => {
+    assert.equal(await passesTurnstile(TEST_PASS, "3x0000000000000000000000000000000AA"), false);
+  });
 });
 
 describe("postcodes that aren't listed", () => {
