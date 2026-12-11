@@ -179,10 +179,11 @@ type Accreditation = {
   description?: string;
 };
 
-// ERS is still getting ISO 9001 and 14001 (November 2026). A business can only
-// show an accreditation it already holds, so these logos stay off the site
-// until ERS has both certificates. Then set this to true.
-const SHOW_ISO = false;
+// ERS holds ISO 9001 and 14001, certified by QMS International (confirmed by
+// Clive, December 2026); the logos are QMS's "Registered" marks. A business can
+// only show an accreditation it holds, so if either certificate lapses, set
+// this to false.
+const SHOW_ISO = true;
 
 const iso: Accreditation[] = [
   {
