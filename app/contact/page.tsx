@@ -7,9 +7,10 @@ import { Icon } from "@/components/ui/Icon";
 import { company } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Request a roof or solar survey",
   description:
     "Request a survey of your commercial roof or solar project, or call the ERS Energy team.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

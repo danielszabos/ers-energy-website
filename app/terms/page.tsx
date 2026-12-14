@@ -6,6 +6,7 @@ import { company } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: "The terms that apply when you use the ERS Energy website.",
+  alternates: { canonical: "/terms" },
 };
 
 // Change this date whenever the terms change.

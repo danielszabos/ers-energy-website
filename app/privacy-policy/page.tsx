@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How ERS Energy collects, uses and looks after your personal information, and the rights you have over it.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 // Change this date whenever the policy changes.

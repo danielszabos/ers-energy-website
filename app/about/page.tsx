@@ -8,8 +8,10 @@ import { TalkToTeam } from "@/components/layout/TalkToTeam";
 import { WhereErsWorks } from "@/components/about/WhereErsWorks";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "The story behind ERS Energy and the approach that sets us apart.",
+  title: "About our roofing and solar team",
+  description:
+    "The story behind ERS Energy, a commercial roofing and solar PV contractor in Leigh, Greater Manchester, and why we handle the roof and solar as one job.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

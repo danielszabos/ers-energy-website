@@ -8,9 +8,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { services } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Commercial roofing and solar PV services",
   description:
     "Commercial roofing, solar PV, battery storage, cut edge corrosion treatment, gutter refurbishment and maintenance for commercial and industrial buildings.",
+  alternates: { canonical: "/services" },
 };
 
 // Same grid and cards as the homepage's "What we do". Each card opens a window

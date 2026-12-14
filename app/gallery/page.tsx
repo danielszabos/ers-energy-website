@@ -9,9 +9,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { galleryCategories, galleryProjects } from "@/lib/gallery";
 
 export const metadata: Metadata = {
-  title: "Gallery",
+  title: "Roofing and solar PV projects",
   description:
     "Roofing, solar PV and battery storage projects delivered by ERS Energy across the UK.",
+  alternates: { canonical: "/gallery" },
 };
 
 export default function GalleryPage() {
