@@ -10,11 +10,12 @@ export const metadata: Metadata = {
 };
 
 // Change this date whenever the policy changes.
-const UPDATED = "26 November 2026";
+const UPDATED = "16 December 2026";
 
 // Written from how the site works (the survey form's fields, sent by email
-// through Resend, checked with Cloudflare Turnstile, DNS and postcodes.io; no
-// analytics or tracking cookies; Vercel hosting; Microsoft 365 email)
+// through Resend, checked with Cloudflare Turnstile, DNS and postcodes.io;
+// visits counted with Vercel Web Analytics, no tracking cookies; Vercel
+// hosting; Microsoft 365 email)
 // and what ERS told us. The retention periods, "no marketing" and the sharing
 // for projects (network operator, MCS) are commitments: ERS must keep to them,
 // and this page must change if they do something different. If the site moves
@@ -87,6 +88,14 @@ const sections: LegalSection[] = [
           keep the site running and secure.
         </p>
         <p>
+          <strong>Visit statistics.</strong> We count visits to our website using Vercel Web
+          Analytics. It tells us which pages are viewed, which website or search engine sent the
+          visitor, their approximate location (country, region and town) and the type of device
+          and browser. It doesn&apos;t use cookies and doesn&apos;t identify you: each visitor is
+          recognised only by a code worked out from the visit, which is discarded after 24 hours,
+          and we only see totals.
+        </p>
+        <p>
           <strong>When you use the survey form.</strong> To keep out automated spam, the form
           uses Cloudflare Turnstile, which checks it&apos;s being filled in by a person rather than
           a program. To do that, it looks at technical information about your visit, such as your
@@ -135,6 +144,10 @@ const sections: LegalSection[] = [
               basis: "Legitimate interests: keeping the site working and protecting it from misuse.",
             },
             {
+              purpose: "Counting visits to our website, to see which pages are useful and how people find us",
+              basis: "Legitimate interests: improving our website.",
+            },
+            {
               purpose: "Dealing with complaints and legal claims",
               basis: "Legitimate interests: resolving disputes and protecting our business.",
             },
@@ -161,11 +174,12 @@ const sections: LegalSection[] = [
           <li>
             <strong>Service providers</strong> that handle it for us, and only on our
             instructions: Microsoft, which provides our email (Microsoft 365), Vercel, which
-            hosts our website, and Resend, which sends the emails from our website&apos;s survey
-            request form. To catch typos, the form also checks that the part of your email
-            address after the @ (such as company.co.uk) exists, using Cloudflare&apos;s public DNS
-            service, and looks up the postcode you give in the official list of UK postcodes
-            published by the Office for National Statistics, using the free postcodes.io service.
+            hosts our website and counts visits to it, and Resend, which sends the emails from
+            our website&apos;s survey request form. To catch typos, the form also checks that
+            the part of your email address after the @ (such as company.co.uk) exists, using
+            Cloudflare&apos;s public DNS service, and looks up the postcode you give in the
+            official list of UK postcodes published by the Office for National Statistics,
+            using the free postcodes.io service.
             Only those are sent: not the rest of your address or any of your other details.
             Cloudflare also runs the form&apos;s spam check (Turnstile). Cloudflare says it uses
             the technical information Turnstile looks at only to detect and block automated
@@ -221,6 +235,10 @@ const sections: LegalSection[] = [
           <strong>Website logs:</strong> kept by our hosting provider for a short time, then
           deleted automatically.
         </li>
+        <li>
+          <strong>Visit statistics:</strong> these don&apos;t identify anyone. Vercel keeps them
+          so we can look back over the last 12 months.
+        </li>
       </ul>
     ),
   },
@@ -262,13 +280,15 @@ const sections: LegalSection[] = [
     title: "Cookies",
     body: (
       <p>
-        Our website doesn&apos;t use cookies to track you. There are no analytics, advertising
-        or social media trackers, and our fonts are hosted on our own site. The only thing of
-        this kind is the spam check on the survey form on our contact page (Cloudflare
-        Turnstile, described above), which runs in your browser to tell people from automated
-        programs. It&apos;s strictly necessary to keep the form secure, so it doesn&apos;t need
-        your consent. Apart from that and the hosting logs described above, visiting our
-        website doesn&apos;t share anything about you with other companies.
+        Our website doesn&apos;t use cookies to track you. We count visits with Vercel Web
+        Analytics (described above), which works without cookies and doesn&apos;t identify you.
+        There are no advertising or social media trackers, and our fonts are hosted on our own
+        site. The only other thing of this kind is the spam check on the survey form on our
+        contact page (Cloudflare Turnstile, described above), which runs in your browser to tell
+        people from automated programs. It&apos;s strictly necessary to keep the form secure, so
+        it doesn&apos;t need your consent. Apart from that, the visit statistics and the hosting
+        logs described above, visiting our website doesn&apos;t share anything about you with
+        other companies.
       </p>
     ),
   },

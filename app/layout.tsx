@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { Logo } from "@/components/brand/Logo";
@@ -77,6 +78,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        {/* Vercel Web Analytics: counts visits, without cookies (see the privacy
+            policy). Only sends anything once deployed on Vercel. */}
+        <Analytics />
       </body>
     </html>
   );

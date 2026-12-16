@@ -2,9 +2,11 @@
 
 Next.js 16 (App Router), TypeScript and Tailwind CSS 4. Every page is prerendered
 as static HTML (`ensureStatic = "navigation"` in `app/layout.tsx` fails the build if
-that ever changes). No analytics; the only third-party script is Cloudflare
-Turnstile, the survey form's spam check, on the contact page. Fonts are
-self-hosted by `next/font`.
+that ever changes). Visits are counted by Vercel Web Analytics (`<Analytics />`
+in `app/layout.tsx`; no cookies; turned on under the project's Analytics tab in
+Vercel, and described in the privacy policy). The only third-party script is
+Cloudflare Turnstile, the survey form's spam check, on the contact page. Fonts
+are self-hosted by `next/font`.
 
 ```bash
 npm install
