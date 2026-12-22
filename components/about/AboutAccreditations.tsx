@@ -9,8 +9,7 @@ import { accreditations } from "@/lib/site";
 const order = [
   "mcs",
   "recc",
-  "iso-9001",
-  "iso-14001",
+  "iso-9001-14001",
   "safecontractor",
   "constructionline",
   "institute-of-roofing",

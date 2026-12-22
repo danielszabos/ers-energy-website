@@ -179,24 +179,24 @@ type Accreditation = {
   description?: string;
 };
 
-// ERS holds ISO 9001 and 14001, certified by QMS International (confirmed by
-// Clive, December 2026); the logos are QMS's "Registered" marks. A business can
-// only show an accreditation it holds, so if either certificate lapses, set
-// this to false.
+// ERS holds ISO 9001 and 14001 (confirmed by Clive, December 2026). The logo is
+// the certifier's combined "Registered" mark, as supplied by ERS (Tessa,
+// December 2026): source-assets/accreditations/ISO_9001_14001_Citation.jpg,
+// with only the white corners outside its border made transparent. Show the
+// mark as supplied, never cropped or redrawn. It prints the certificate year,
+// so swap in the new one when ERS sends it. A business can only show an
+// accreditation it holds, so if either certificate lapses, set this to false.
 const SHOW_ISO = true;
 
 const iso: Accreditation[] = [
   {
-    slug: "iso-9001",
-    name: "ISO 9001",
-    scale: 0.9,
-    description: "Quality management system registered to the international standard.",
-  },
-  {
-    slug: "iso-14001",
-    name: "ISO 14001",
-    scale: 0.9,
-    description: "Environmental management system registered to the international standard.",
+    slug: "iso-9001-14001",
+    name: "ISO 9001 and ISO 14001",
+    // A wide, text-heavy badge: a little larger than equal area keeps its
+    // small lettering readable.
+    scale: 1.2,
+    description:
+      "Quality and environmental management systems registered to the international standards.",
   },
 ];
 
